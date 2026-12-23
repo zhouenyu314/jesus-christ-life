@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>耶稣基督生平 · 以色列地图行旅</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e1117;
+  --bg-soft:#131822;
+  --panel:#181d27;
+  --panel-2:#1e2430;
+  --text:#f0eadc;
+  --text-body:rgba(240,234,220,.86);
+  --muted:rgba(240,234,220,.54);
+  --faint:rgba(240,234,220,.32);
+  --line:rgba(205,168,106,.2);
+  --accent:#c9a063;
+  --accent2:#8fa99e;
+  --accent3:#b06a5c;
+  --gold-soft:rgba(201,160,99,.14);
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --latin:"Cormorant Garamond",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text-body);
+  font-family:var(--serif);font-size:15px;line-height:1.8;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;height:auto}
+button,input{font-family:inherit}
+button{cursor:pointer}
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.28;
+  background-image:radial-gradient(rgba(240,234,220,.06) .6px,transparent .6px);
+  background-size:4px 4px;mix-blend-mode:soft-light;
+}
+/* ─── HERO ─── */
+.hero{
+  position:relative;min-height:74vh;padding:clamp(56px,8vw,112px) clamp(24px,6vw,96px) 56px;
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:48px;align-items:end;
+  border-bottom:1px solid var(--line);overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 78% 18%,rgba(201,160,99,.09),transparent 70%),
+    radial-gradient(ellipse 50% 50% at 8% 90%,rgba(143,169,158,.07),transparent 70%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,transparent 60%,var(--bg) 100%);
+}
+.hero-mark{
+  position:absolute;top:clamp(28px,4vw,56px);right:clamp(24px,6vw,96px);
+  font-family:var(--latin);font-size:clamp(13px,1.5vw,17px);letter-spacing:.28em;
+  color:var(--accent);opacity:.75;text-transform:uppercase;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.28em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:24px;
+}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--accent)}
+.hero h1{
+  margin:0;font-size:clamp(38px,6.4vw,76px);font-weight:700;line-height:1.12;
+  letter-spacing:-.02em;color:var(--text);
+  background:linear-gradient(135deg,#f7f0df 10%,#d8b77c 62%,#b98d52 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-latin{
+  font-family:var(--latin);font-size:clamp(20px,2.6vw,32px);font-weight:500;
+  letter-spacing:.12em;color:var(--muted);margin:16px 0 28px;
+}
+.hero-desc{max-width:560px;font-size:15px;color:var(--text-body);margin:0 0 32px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:2px;
+  border:1px solid var(--line);background:var(--panel);color:var(--text-body);
+  font-size:13px;letter-spacing:.08em;transition:.25s ease;
+}
+.btn:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
+.btn-primary{
+  background:linear-gradient(135deg,#c9a063,#9e7741);border-color:#d6b47a;color:#14110c;font-weight:700;
+}
+.btn-primary:hover{color:#14110c;filter:brightness(1.08)}
+.hero-side{
+  border-left:1px solid var(--line);padding:8px 0 8px 32px;align-self:end;
+}
+.hero-quote{
+  font-family:var(--latin);font-size:clamp(20px,2.2vw,28px);line-height:1.5;font-style:italic;
+  color:var(--text);margin:0 0 14px;
+}
+.hero-quote-cn{font-size:13px;color:var(--muted);margin:0 0 28px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;border-top:1px solid var(--line);padding-top:20px}
+.fact-num{font-family:var(--latin);font-size:32px;font-weight:600;color:var(--accent);line-height:1}
+.fact-label{font-size:11px;letter-spacing:.12em;color:var(--muted);margin-top:6px}
+/* ─── STAGE NAV ─── */
+.stage-nav{
+  position:sticky;top:0;z-index:30;background:rgba(14,17,23,.94);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.stage-nav-inner{
+  display:flex;gap:0;overflow-x:auto;scrollbar-width:none;padding:0 clamp(16px,4vw,64px);
+}
+.stage-nav-inner::-webkit-scrollbar{display:none}
+.stage-tab{
+  flex:1 0 auto;min-width:130px;padding:16px 18px;border:0;border-right:1px solid rgba(205,168,106,.1);
+  background:transparent;color:var(--muted);text-align:left;transition:.2s;position:relative;
+}
+.stage-tab:hover{color:var(--text);background:rgba(201,160,99,.04)}
+.stage-tab.active{color:var(--text);background:rgba(201,160,99,.07)}
+.stage-tab.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent)}
+.stage-tab .num{font-family:var(--latin);font-size:12px;letter-spacing:.2em;color:var(--accent);display:block}
+.stage-tab .name{font-size:13px;display:block;margin-top:3px;white-space:nowrap}
+.stage-tab .era{font-size:10px;color:var(--faint);display:block;margin-top:2px;white-space:nowrap}
+/* ─── TOOLBAR ─── */
+.toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px clamp(16px,4vw,64px);border-bottom:1px solid var(--line);background:var(--bg-soft);
+}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.filter-label{font-size:11px;letter-spacing:.16em;color:var(--faint);margin-right:4px}
+.chip{
+  padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:transparent;
+  color:var(--muted);font-size:12px;transition:.2s;
+}
+.chip:hover{color:var(--text);border-color:var(--accent)}
+.chip.active{background:var(--gold-soft);border-color:var(--accent);color:var(--accent)}
+.music-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.play-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--accent);background:var(--gold-soft);
+  color:var(--accent);display:grid;place-items:center;font-size:14px;transition:.2s;
+}
+.play-btn:hover{background:var(--accent);color:#14110c}
+.play-btn.playing{animation:pulseRing 2.6s ease-in-out infinite}
+@keyframes pulseRing{0%,100%{box-shadow:0 0 0 0 rgba(201,160,99,.25)}50%{box-shadow:0 0 0 6px rgba(201,160,99,0)}}
+.track-info{min-width:118px}
+.track-name{font-size:12px;color:var(--text);display:block;line-height:1.3}
+.track-hint{font-size:10px;color:var(--faint);letter-spacing:.08em}
+.track-dots{display:flex;gap:6px}
+.dot{
+  width:8px;height:8px;border-radius:50%;border:1px solid var(--accent);background:transparent;padding:0;
+  opacity:.5;transition:.2s;
+}
+.dot.active{background:var(--accent);opacity:1}
+.vol{width:74px;accent-color:var(--accent);cursor:pointer}
+.mini-btn{
+  border:1px solid var(--line);background:transparent;color:var(--muted);
+  padding:6px 11px;font-size:11px;border-radius:2px;transition:.2s;letter-spacing:.06em;
+}
+.mini-btn:hover,.mini-btn.active{color:var(--accent);border-color:var(--accent)}
+/* ─── MAIN GRID ─── */
+.workspace{
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:0;align-items:start;max-width:1680px;margin:0 auto;
+}
+.map-col{
+  position:sticky;top:66px;height:calc(100vh - 66px);min-height:620px;
+  border-right:1px solid var(--line);padding:22px 24px 24px;display:flex;flex-direction:column;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 45%,rgba(201,160,99,.05),transparent 72%),var(--bg);
+}
+.map-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.section-kicker{font-size:11px;letter-spacing:.24em;color:var(--accent);display:block;margin-bottom:4px}
+.map-title{font-size:19px;font-weight:600;color:var(--text);margin:0}
+.map-modes{display:flex;gap:6px;flex-wrap:wrap}
+.map-wrap{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#holyMap{width:100%;height:100%;max-height:100%;flex:1 1 auto;min-height:0;display:block}
+#tmap{position:absolute;inset:0;width:100%;height:100%;display:none;background:#141a22}
+#tmap.ready{display:block}
+#tmap.ready + #holyMap{display:none}
+.map-notice{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:10px;
+  border:1px solid rgba(201,160,99,.26);border-left:2px solid var(--accent);
+  background:rgba(201,160,99,.07);font-size:11px;color:var(--muted);line-height:1.55;
+}
+.map-notice code{color:var(--accent);background:rgba(201,160,99,.12);padding:1px 5px;border-radius:2px;font-size:10px}
+.map-notice a{color:var(--accent2);text-decoration:underline;text-underline-offset:2px}
+.map-notice.hidden{display:none}
+/* map svg styles */
+.map-sea{fill:#162b34;stroke:rgba(143,169,158,.28);stroke-width:1}
+.map-land{fill:#141a22}
+.map-coast{fill:none;stroke:rgba(201,160,99,.34);stroke-width:1.4}
+.map-grid{stroke:rgba(201,160,99,.07);stroke-width:.7;fill:none}
+.map-contour{fill:none;stroke:rgba(201,160,99,.11);stroke-width:.8}
+.map-river{fill:none;stroke:#3c6c75;stroke-width:2.2;opacity:.8;stroke-linecap:round}
+.map-region{font-family:var(--latin);font-size:15px;letter-spacing:.26em;fill:rgba(201,160,99,.24);font-style:italic}
+.map-sub{font-size:9px;letter-spacing:.2em;fill:rgba(240,234,220,.23)}
+.map-road{fill:none;stroke:rgba(201,160,99,.2);stroke-width:1;stroke-dasharray:3 5}
+#journeyBase{fill:none;stroke:rgba(201,160,99,.16);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#journeyPath{
+  fill:none;stroke:url(#goldStroke);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  filter:url(#softGlow);transition:stroke-dashoffset .9s cubic-bezier(.22,1,.36,1);
+}
+.loc{cursor:pointer;transition:opacity .3s}
+.loc .halo{fill:rgba(201,160,99,.11);opacity:0;transition:.35s}
+.loc .ring{fill:none;stroke:rgba(201,160,99,.5);stroke-width:1;opacity:.55;transition:.3s}
+.loc .core{fill:#c9a063;transition:.3s}
+.loc .lbl{font-size:11px;fill:rgba(240,234,220,.72);transition:.3s;paint-order:stroke;stroke:#141a22;stroke-width:3px;stroke-linejoin:round}
+.loc:hover .core{fill:#f0eadc;r:4.6}
+.loc:hover .lbl{fill:var(--text)}
+.loc.dim{opacity:.28}
+.loc.active .halo{opacity:1;animation:haloPulse 2.4s ease-in-out infinite}
+.loc.active .ring{stroke:#f0eadc;opacity:1;stroke-width:1.5}
+.loc.active .core{fill:#f7e7c1;r:5}
+.loc.active .lbl{fill:#f7e7c1;font-weight:700}
+.loc.disciple .core{fill:#8fa99e}
+.loc.disciple.active .core{fill:#cde5d9}
+@keyframes haloPulse{0%,100%{r:12;opacity:.5}50%{r:19;opacity:.12}}
+.map-info{
+  position:absolute;left:14px;bottom:14px;max-width:270px;background:rgba(20,25,34,.92);
+  border:1px solid var(--line);border-left:2px solid var(--accent);padding:12px 15px;
+  backdrop-filter:blur(8px);pointer-events:auto;
+}
+.map-info .mi-kicker{font-size:10px;letter-spacing:.16em;color:var(--accent)}
+.map-info .mi-name{font-size:15px;color:var(--text);font-weight:600;margin:2px 0 3px}
+.map-info .mi-desc{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
+.map-legend{
+  display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(205,168,106,.12);
+  font-size:10px;color:var(--faint);letter-spacing:.06em;
+}
+.legend-item{display:inline-flex;align-items:center;gap:6px}
+.legend-swatch{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.legend-swatch.green{background:var(--accent2)}
+.legend-swatch.line{width:18px;height:2px;border-radius:0;background:var(--accent)}
+/* ─── TIMELINE ─── */
+.timeline-col{padding:28px clamp(18px,3vw,48px) 96px;min-height:calc(100vh - 66px)}
+.timeline-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:24px}
+.timeline-head h2{margin:0;font-size:22px;color:var(--text);font-weight:600}
+.progress-text{font-family:var(--latin);font-size:14px;color:var(--accent);letter-spacing:.1em}
+.progress-track{height:2px;background:rgba(205,168,106,.14);margin-bottom:32px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .5s ease}
+.stage-group{margin-bottom:44px;scroll-margin-top:90px}
+.stage-group.hidden{display:none}
+.stage-group-head{
+  display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);
+  padding-bottom:12px;margin-bottom:20px;
+}
+.stage-idx{font-family:var(--latin);font-size:30px;color:var(--accent);line-height:1}
+.stage-group-head h3{margin:0;font-size:17px;color:var(--text);font-weight:600}
+.stage-era{font-size:11px;color:var(--faint);letter-spacing:.08em;margin-left:auto;white-space:nowrap}
+.stage-summary{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.6}
+.event-list{position:relative;padding-left:26px}
+.event-list::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.event{
+  position:relative;margin-bottom:12px;background:var(--panel);border:1px solid rgba(205,168,106,.13);
+  border-radius:2px;transition:.25s ease;cursor:pointer;
+}
+.event::before{
+  content:"";position:absolute;left:-25px;top:22px;width:9px;height:9px;border-radius:50%;
+  background:var(--bg);border:1px solid var(--accent);transition:.25s;
+}
+.event:hover{border-color:rgba(201,160,99,.45);background:var(--panel-2)}
+.event.active{border-color:var(--accent);background:var(--panel-2);box-shadow:inset 3px 0 0 var(--accent)}
+.event.active::before{background:var(--accent);box-shadow:0 0 0 4px rgba(201,160,99,.16)}
+.event.hidden{display:none}
+.event-top{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;flex-wrap:wrap}
+.event-year{font-size:11px;color:var(--accent);letter-spacing:.08em;white-space:nowrap}
+.event-title{font-size:15px;font-weight:600;color:var(--text);margin:0;flex:1;min-width:140px}
+.event-place{font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+.event-place::before{content:"◎";color:var(--accent);font-size:10px}
+.tag{
+  font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid rgba(205,168,106,.28);
+  color:var(--muted);letter-spacing:.06em;white-space:nowrap;
+}
+.tag.disciple{color:var(--accent2);border-color:rgba(143,169,158,.36);background:rgba(143,169,158,.08)}
+.tag.passion{color:#d08d80;border-color:rgba(176,106,92,.4);background:rgba(176,106,92,.08)}
+.tag.miracle{color:#d8bd8a}
+.event-body{display:none;padding:0 16px 16px}
+.event.active .event-body{display:block}
+.event-desc{font-size:13px;line-height:1.85;color:var(--text-body);margin:0 0 12px}
+.event-quote{
+  border-left:2px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 12px;
+  font-size:12px;color:var(--text);font-style:italic;
+}
+.event-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--muted)}
+.event-meta b{color:var(--accent2);font-weight:400}
+.empty-state{display:none;padding:48px 16px;text-align:center;color:var(--muted);font-size:13px}
+.empty-state.show{display:block}
+/* ─── DISCIPLES ─── */
+.disciples{
+  border-top:1px solid var(--line);padding:72px clamp(16px,4vw,64px) 88px;
+  background:linear-gradient(180deg,var(--bg-soft),var(--bg));
+}
+.disciples-inner{max-width:1320px;margin:0 auto}
+.disciples-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px}
+.disciples-head h2{margin:0;font-size:clamp(26px,3.4vw,36px);color:var(--text);font-weight:600}
+.disciples-head p{max-width:460px;margin:0;font-size:13px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);padding:24px 26px;border-radius:2px;
+}
+.panel h3{margin:0 0 18px;font-size:16px;color:var(--text);font-weight:600;display:flex;align-items:center;gap:10px}
+.panel h3 span{font-family:var(--latin);font-size:13px;color:var(--accent);letter-spacing:.16em}
+.apostle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.apostle{
+  display:flex;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px solid rgba(205,168,106,.1);
+  font-size:13px;color:var(--text-body);
+}
+.apostle .n{font-family:var(--latin);font-size:12px;color:var(--accent);min-width:18px}
+.apostle .r{font-size:11px;color:var(--faint);margin-left:auto}
+.disciple-events{display:flex;flex-direction:column;gap:8px}
+.de-item{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;
+  border:1px solid rgba(205,168,106,.12);background:rgba(255,255,255,.015);color:var(--text-body);
+  font-size:12px;transition:.2s;
+}
+.de-item:hover{border-color:var(--accent2);background:rgba(143,169,158,.07);color:var(--text)}
+.de-item .de-tag{font-size:10px;color:var(--accent2);border:1px solid rgba(143,169,158,.3);padding:1px 7px;border-radius:99px;white-space:nowrap}
+.de-item .de-place{margin-left:auto;font-size:10px;color:var(--faint);white-space:nowrap}
+/* ─── FOOTER ─── */
+footer{
+  border-top:1px solid var(--line);padding:32px clamp(16px,4vw,64px);
+  font-size:11px;color:var(--faint);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
+}
+/* ─── RESPONSIVE ─── */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;min-height:auto;gap:36px}
+  .hero-side{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}
+  .workspace{grid-template-columns:1fr}
+  .map-col{position:relative;top:0;height:520px;min-height:480px;border-right:0;border-bottom:1px solid var(--line)}
+  .timeline-col{min-height:auto}
+  .two-col{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .grain{display:none}
+  .hero{padding:72px 20px 40px}
+  .hero-mark{top:24px;right:20px}
+  .facts{grid-template-columns:1fr 1fr;gap:14px}
+  .stage-tab{min-width:116px;padding:12px 14px}
+  .toolbar{padding:14px 16px}
+  .map-col{height:520px;min-height:500px;padding:16px 12px}
+  .map-wrap{flex-direction:column}
+  .map-info{position:absolute;left:10px;bottom:10px;max-width:none;width:calc(100% - 20px);margin-top:0}
+  .map-notice{margin-bottom:8px}
+  .timeline-col{padding:24px 16px 64px}
+  .apostle-grid{grid-template-columns:1fr}
+  .map-modes{display:none}
+  .disciples{padding:48px 16px 64px}
+}
+/* ─── 放大字号 · 提升可读性 ─── */
+body{font-size:17px}
+.eyebrow{font-size:13px}
+.hero h1{font-size:clamp(44px,7vw,84px)}
+.hero-latin{font-size:clamp(22px,2.8vw,34px)}
+.hero-desc{font-size:17px;max-width:620px}
+.hero-quote{font-size:clamp(22px,2.4vw,30px)}
+.hero-quote-cn{font-size:14px}
+.fact-num{font-size:36px}
+.fact-label{font-size:12px}
+.btn{font-size:15px;padding:14px 24px}
+.stage-tab{min-width:148px;padding:18px 20px}
+.stage-tab .num{font-size:13px}
+.stage-tab .name{font-size:15px}
+.stage-tab .era{font-size:11px}
+.filter-label{font-size:12px}
+.chip{font-size:14px;padding:8px 16px}
+.track-name{font-size:14px}
+.track-hint{font-size:11px}
+.mini-btn{font-size:13px;padding:8px 13px}
+.section-kicker{font-size:12px}
+.map-title{font-size:22px}
+.map-notice{font-size:12px}
+.map-notice code{font-size:11px}
+.loc .lbl{font-size:13px}
+.map-sub{font-size:10px}
+.map-region{font-size:16px}
+.map-info{padding:14px 18px;max-width:300px}
+.map-info .mi-kicker{font-size:11px}
+.map-info .mi-name{font-size:18px}
+.map-info .mi-desc{font-size:13px}
+.map-legend{font-size:11px}
+.timeline-head h2{font-size:25px}
+.progress-text{font-size:16px}
+.stage-idx{font-size:34px}
+.stage-group-head h3{font-size:20px}
+.stage-era{font-size:12px}
+.stage-summary{font-size:14px}
+.event{padding:0}
+.event-top{padding:16px 18px 12px;gap:12px}
+.event-year{font-size:13px}
+.event-title{font-size:18px}
+.event-place{font-size:13px}
+.tag{font-size:12px;padding:3px 10px}
+.event-body{padding:0 18px 18px}
+.event-desc{font-size:15px;line-height:1.9}
+.event-quote{font-size:14px;padding-left:16px}
+.event-meta{font-size:13px;gap:16px}
+.empty-state{font-size:14px}
+.disciples-head h2{font-size:clamp(28px,3.6vw,40px)}
+.disciples-head p{font-size:15px;max-width:520px}
+.panel{padding:28px 30px}
+.panel h3{font-size:19px}
+.panel h3 span{font-size:15px}
+.apostle{font-size:15px;padding:9px 0}
+.apostle .n{font-size:13px}
+.apostle .r{font-size:12px}
+.de-item{font-size:14px;padding:12px 14px}
+.de-item .de-tag{font-size:11px}
+.de-item .de-place{font-size:11px}
+footer{font-size:12px}
+/* ─── 音乐控件强化 ─── */
+.play-btn{
+  width:auto;height:40px;border-radius:99px;padding:0 18px;gap:9px;
+  font-size:14px;font-weight:600;letter-spacing:.05em;
+}
+.play-btn .play-icon{font-size:16px;line-height:1}
+.wave{display:flex;align-items:center;gap:3px;height:20px}
+.wave i{display:block;width:3px;height:6px;background:var(--accent);border-radius:2px;opacity:.35;transition:.3s}
+.wave.on i{opacity:1;animation:waveBar 1.05s ease-in-out infinite}
+.wave.on i:nth-child(2){animation-delay:.16s}
+.wave.on i:nth-child(3){animation-delay:.32s}
+.wave.on i:nth-child(4){animation-delay:.48s}
+.wave.on i:nth-child(5){animation-delay:.64s}
+@keyframes waveBar{0%,100%{height:5px}50%{height:18px}}
+@media (max-width:640px){
+  .hero h1{font-size:clamp(40px,10vw,56px)}
+  .stage-tab{min-width:132px;padding:14px 16px}
+  .event-title{font-size:17px}
+  .event-desc{font-size:15px}
+  .map-info .mi-name{font-size:16px}
+  .map-info .mi-desc{font-size:12px}
+  .timeline-head h2{font-size:22px}
+  .panel{padding:20px 18px}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hero" id="top">
+  <div class="hero-mark">ANNO DOMINI · 时空行旅</div>
+  <div>
+    <div class="eyebrow">四福音书叙事 · 交互式生平图卷</div>
+    <h1>耶稣基督<br>生平与行旅</h1>
+    <div class="hero-latin">Iter Vitae · The Life and Journey</div>
+    <p class="hero-desc">从伯利恒的马槽到各各他的十字架，从加利利的湖岸到耶路撒冷的圣殿。以以色列真实地图为底图，沿着时间轴与行旅轨迹并行推进，重访这段改变世界史的三年行旅，也看见十二门徒如何同行、疑惑、跌倒与被托付。</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" id="startBtn">开始这段旅程 →</button>
+      <button class="btn" id="heroMusicBtn">♪ 播放配乐（5 首）</button>
+    </div>
+  </div>
+  <aside class="hero-side">
+    <p class="hero-quote">“我是世界的光。跟从我的，就不在黑暗里走。”</p>
+    <p class="hero-quote-cn">—— 约翰福音 8:12</p>
+    <div class="facts">
+      <div><div class="fact-num">29</div><div class="fact-label">关键事件节点</div></div>
+      <div><div class="fact-num">6</div><div class="fact-label">生平阶段</div></div>
+      <div><div class="fact-num">16</div><div class="fact-label">地图上的地点</div></div>
+      <div><div class="fact-num">12</div><div class="fact-label">同行的门徒</div></div>
+    </div>
+  </aside>
+</header>
+
+<nav class="stage-nav" aria-label="生平阶段">
+  <div class="stage-nav-inner" id="stageNav"></div>
+</nav>
+
+<div class="toolbar">
+  <div class="filters">
+    <span class="filter-label">筛选</span>
+    <button class="chip active" data-filter="all">全部事件</button>
+    <button class="chip" data-filter="miracle">神迹</button>
+    <button class="chip" data-filter="teaching">教训</button>
+    <button class="chip" data-filter="disciple">门徒同行</button>
+    <button class="chip" data-filter="passion">受难与复活</button>
+  </div>
+  <div class="music-bar">
+    <button class="play-btn" id="playBtn" aria-label="播放或暂停音乐"><span class="play-icon" id="playIcon">♪</span><span id="playLabel">播放配乐</span></button>
+    <div class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="track-info">
+      <span class="track-name" id="trackName">晨星 · 预备</span>
+      <span class="track-hint" id="trackHint">点击任意处自动开启 · 5 首配乐</span>
+    </div>
+    <div class="track-dots" id="trackDots" aria-label="选择配乐"></div>
+    <input class="vol" id="vol" type="range" min="0" max="100" value="72" aria-label="音量">
+    <button class="mini-btn active" id="autoMusicBtn" title="随阶段自动切换配乐">随阶段配乐</button>
+    <button class="mini-btn" id="tourBtn" title="自动巡览事件">▶ 自动巡览</button>
+  </div>
+</div>
+
+<main class="workspace">
+  <aside class="map-col">
+    <div class="map-head">
+      <div>
+        <span class="section-kicker">GEOGRAPHIA · 以色列地图</span>
+        <h2 class="map-title">以色列 · 圣地行旅图</h2>
+      </div>
+      <div class="map-modes" id="mapModes">
+        <button class="mini-btn active" data-mode="all">全程轨迹</button>
+        <button class="mini-btn" data-mode="stage">本阶段</button>
+        <button class="mini-btn" data-mode="disciple">门徒同行</button>
+        <button class="mini-btn" id="fitViewBtn" style="display:none">全景</button>
+      </div>
+    </div>
+    <div class="map-notice" id="mapNotice">
+      <span>当前显示示意底图。要加载<strong>以色列真实地图</strong>，请在页面源码中将 <code>TMAP_KEY</code> 替换为你自行申请的腾讯位置服务 Key（<a href="https://lbs.qq.com/dev/console/key/manage" target="_blank" rel="noopener">申请入口</a>），保存后刷新即自动切换。</span>
+    </div>
+    <div class="map-wrap">
+      <div id="tmap" aria-label="以色列真实地图"></div>
+      <svg id="holyMap" viewBox="0 0 600 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="耶稣生平地点示意地图">
+        <defs>
+          <linearGradient id="goldStroke" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e3c794"/><stop offset="55%" stop-color="#c9a063"/><stop offset="100%" stop-color="#b06a5c"/>
+          </linearGradient>
+          <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#132932"/><stop offset="100%" stop-color="#1b3a44"/>
+          </linearGradient>
+        </defs>
+        <!-- 底图与示意经纬网（非真实投影，不表示现代国界） -->
+        <rect x="0" y="0" width="600" height="760" fill="#141a22"/>
+        <g class="map-grid">
+          <path d="M0 120H600M0 260H600M0 400H600M0 540H600M0 680H600"/>
+          <path d="M120 0V760M260 0V760M400 0V760M540 0V760"/>
+        </g>
+        <!-- 地中海（西侧） -->
+        <path d="M0 0H118 C132 60 108 118 138 178 C162 226 128 280 146 342 C164 404 132 456 158 520 C180 576 142 650 166 760 H0 Z" fill="url(#seaGrad)"/>
+        <path class="map-coast" d="M118 0 C132 60 108 118 138 178 C162 226 128 280 146 342 C164 404 132 456 158 520 C180 576 142 650 166 760"/>
+        <text class="map-region" x="36" y="330" transform="rotate(-90 36 330)">MARE MEDITERRANEUM</text>
+        <text class="map-sub" x="62" y="350" transform="rotate(-90 62 350)">地 中 海</text>
+        <!-- 等高线 / 山地示意 -->
+        <g class="map-contour">
+          <path d="M230 70 C280 40 350 55 390 100 C420 140 440 200 470 240"/>
+          <path d="M240 240 C270 210 310 230 330 270 C360 310 340 360 300 390"/>
+          <path d="M230 470 C270 440 330 455 360 500 C390 545 360 610 330 650"/>
+          <path d="M420 450 C460 480 470 550 450 620"/>
+          <path d="M210 520 C240 510 275 535 280 570"/>
+        </g>
+        <path class="map-road" d="M275 280 C300 340 305 390 310 440 C315 495 315 530 316 560"/>
+        <path class="map-road" d="M316 560 C285 568 265 570 246 562"/>
+        <path class="map-road" d="M316 560 C325 585 320 610 312 628"/>
+        <path class="map-road" d="M356 498 C340 528 330 545 316 560"/>
+        <!-- 加利利湖 -->
+        <path class="map-sea" d="M344 188 C362 190 376 212 374 240 C372 268 358 286 342 282 C326 278 318 254 322 228 C325 206 332 188 344 188 Z"/>
+        <text class="map-sub" x="349" y="242" text-anchor="middle">加利利湖</text>
+        <!-- 死海 -->
+        <path class="map-sea" d="M398 558 C410 566 418 592 416 620 C414 648 404 682 390 698 C378 690 374 660 378 630 C381 598 388 568 398 558 Z"/>
+        <text class="map-sub" x="399" y="630" text-anchor="middle" transform="rotate(82 399 630)">死 海</text>
+        <!-- 约旦河 -->
+        <path class="map-river" d="M300 96 C335 120 375 148 382 182 C388 214 392 276 385 330 C378 388 368 432 372 486 C376 522 390 542 398 558"/>
+        <!-- 区域文字 -->
+        <text class="map-region" x="222" y="175">GALILAEA</text>
+        <text class="map-sub" x="222" y="192">加 利 利</text>
+        <text class="map-region" x="215" y="408">SAMARIA</text>
+        <text class="map-sub" x="215" y="425">撒 马 利 亚</text>
+        <text class="map-region" x="228" y="660">IUDAEA</text>
+        <text class="map-sub" x="228" y="677">犹 大</text>
+        <text class="map-sub" x="462" y="160" transform="rotate(-18 462 160)">黑门山麓 · 北境</text>
+        <!-- 向南往埃及的指示 -->
+        <path d="M312 648 C285 686 240 712 206 734" fill="none" stroke="rgba(201,160,99,.32)" stroke-width="1.2" stroke-dasharray="4 5"/>
+        <path d="M206 734 l10 -5 m-10 5 l4 -10" fill="none" stroke="rgba(201,160,99,.42)" stroke-width="1.2"/>
+        <text class="map-sub" x="150" y="740">逃往埃及 ↓</text>
+        <!-- 动态轨迹 -->
+        <path id="journeyBase" d=""/>
+        <path id="journeyPath" d=""/>
+        <!-- 地点标记由 JS 注入 -->
+        <g id="locationsLayer"></g>
+      </svg>
+      <div class="map-info" id="mapInfo">
+        <div class="mi-kicker">当前地点 · LOCATION</div>
+        <div class="mi-name" id="miName">伯利恒</div>
+        <p class="mi-desc" id="miDesc">犹大山地南端，大卫城；根据路加福音记载，耶稣降生于此。</p>
+      </div>
+    </div>
+    <div class="map-legend">
+      <span class="legend-item"><i class="legend-swatch"></i>事件地点</span>
+      <span class="legend-item"><i class="legend-swatch green"></i>门徒相关地点</span>
+      <span class="legend-item"><i class="legend-swatch line"></i>行旅轨迹</span>
+      <span class="legend-item">点击地点或事件，两地联动</span>
+    </div>
+  </aside>
+
+  <section class="timeline-col" aria-label="生平时间轴">
+    <div class="timeline-head">
+      <div><span class="section-kicker">CHRONOLOGIA · 事件发展</span><h2 id="timelineTitle">编年时间轴</h2></div>
+      <div class="progress-text" id="progressText">01 / 29</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div id="timelineRoot"></div>
+    <div class="empty-state" id="emptyState">该筛选条件下暂无事件，请选择其他分类。</div>
+  </section>
+</main>
+
+<section class="disciples" id="disciples">
+  <div class="disciples-inner">
+    <div class="disciples-head">
+      <div><span class="section-kicker">DISCIPULI · 同行者</span><h2>门徒：从呼召到托付</h2></div>
+      <p>他们中有渔夫、税吏、医生与热心者；三年间随行、发问、跌倒，也在复活之后再被兴起。以下选取与门徒直接相关的关键片段，点击可回到时间轴中的对应节点。</p>
+    </div>
+    <div class="two-col">
+      <div class="panel">
+        <h3><span>XII</span> 十二使徒名录</h3>
+        <div class="apostle-grid" id="apostleGrid"></div>
+      </div>
+      <div class="panel">
+        <h3><span>ITER</span> 门徒同行的关键事件</h3>
+        <div class="disciple-events" id="discipleEvents"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>叙事依据：《马太福音》《马可福音》《路加福音》《约翰福音》及《使徒行传》</span>
+  <span>真实底图由腾讯地图提供（需用户自行配置 Key）；未配置时显示示意性古地理图卷，仅表示相对方位与行旅路线，不标示现代疆界 · 配乐由浏览器实时合成</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ─────────────── 阶段数据 ─────────────── */
+  var STAGES = [
+    {num:"I", name:"降生与预备", era:"约前 6 年 – 约 28 年", summary:"伯利恒降生、拿撒勒成长、约旦河受洗与旷野试探，公开事工之前的静默岁月。"},
+    {num:"II", name:"加利利 · 呼召", era:"约公元 27–28 年", summary:"沿加利利湖岸呼召渔夫与税吏，设立十二门徒，开启新的共同体。"},
+    {num:"III", name:"加利利 · 国度", era:"约公元 28–29 年", summary:"登山宝训、湖上风浪、五饼二鱼、彼得认信与登山变像，门徒信心逐渐成形。"},
+    {num:"IV", name:"南行 · 圣城之路", era:"约公元 29–30 年", summary:"穿过撒马利亚，经耶利哥上耶路撒冷，冲突与张力随之升温。"},
+    {num:"V", name:"受难 · 最后一周", era:"约公元 30 年", summary:"逾越节晚餐、客西马尼、各各他：门徒的忠诚与软弱同时被显明。"},
+    {num:"VI", name:"复活 · 使命", era:"约公元 30 年", summary:"空墓、以马忤斯、加利利湖边的恢复与橄榄山上的大使命。"}
+  ];
+
+  /* ─────────────── 地点数据（示意坐标，不对应现代国界） ─────────────── */
+  var PLACES = {
+    "bethlehem":{name:"伯利恒",lat:31.7054,lng:35.2024,x:312,y:628,dx:-12,dy:20,anchor:"end",region:"犹大山地南端",desc:"大卫城，耶稣降生之地；距耶路撒冷约六公里。"},
+    "egypt":{name:"往埃及 · 西奈方向",lat:31.1300,lng:34.3900,x:206,y:734,dx:-12,dy:-8,anchor:"end",region:"南境之外",desc:"约瑟带圣家经西奈旷野避居埃及，直到希律死后才返回。"},
+    "nazareth":{name:"拿撒勒",lat:32.6996,lng:35.3035,x:274,y:280,dx:-12,dy:5,anchor:"end",region:"加利利西部",desc:"加利利山地的小镇，耶稣在此长大，被称为“拿撒勒人”。"},
+    "jordan":{name:"约旦河外伯大尼",lat:31.8380,lng:35.5540,x:424,y:386,dx:12,dy:4,anchor:"start",region:"约旦河东岸",desc:"施洗约翰施洗之处；耶稣在此受洗，开始公开事工。"},
+    "wilderness":{name:"犹大旷野",lat:31.8000,lng:35.4500,x:410,y:606,dx:12,dy:8,anchor:"start",region:"死海西岸旷野",desc:"干燥荒凉的山谷地带，耶稣受洗后在此禁食四十日。"},
+    "cana":{name:"迦拿",lat:32.7275,lng:35.3333,x:290,y:232,dx:-12,dy:3,anchor:"end",region:"加利利",desc:"加利利的一座村庄，耶稣在此行了第一个神迹。"},
+    "capernaum":{name:"迦百农",lat:32.8810,lng:35.5760,x:336,y:212,dx:12,dy:-8,anchor:"start",region:"加利利湖北岸",desc:"耶稣在加利利事工的中心，彼得、安得烈、雅各、约翰与马太在此被呼召。"},
+    "galilee-hill":{name:"加利利山",lat:32.8820,lng:35.5540,x:300,y:250,dx:-12,dy:-6,anchor:"end",region:"加利利中部",desc:"设立十二门徒与登山宝训之处，俯瞰湖与平原。"},
+    "galilee-sea":{name:"加利利海",lat:32.8200,lng:35.5900,x:352,y:252,dx:14,dy:14,anchor:"start",region:"加利利湖",desc:"风浪平静、五饼二鱼与复活后托付彼得，都发生在湖畔。"},
+    "bethesda":{name:"伯赛大",lat:32.9100,lng:35.6200,x:368,y:198,dx:12,dy:-10,anchor:"start",region:"加利利湖东北",desc:"五饼二鱼神迹所在的旷野，靠近加利利湖东岸。"},
+    "caesarea":{name:"该撒利亚腓立比",lat:33.2480,lng:35.6500,x:262,y:118,dx:-12,dy:4,anchor:"end",region:"黑门山脚 · 北境",desc:"分封王腓力所建之城；耶稣在此问门徒“你们说我是谁”。"},
+    "hermon":{name:"黑门山",lat:33.4150,lng:35.6500,x:300,y:96,dx:12,dy:-6,anchor:"start",region:"加利利最北高峰",desc:"高山雪色，彼得、雅各、约翰在此见证登山变像。"},
+    "shechem":{name:"叙加 · 撒马利亚",lat:32.2080,lng:35.2720,x:296,y:418,dx:-12,dy:4,anchor:"end",region:"撒马利亚中部",desc:"雅各井所在之地，耶稣与撒马利亚妇人谈“活水”。"},
+    "bethany":{name:"伯大尼",lat:31.7820,lng:35.2960,x:356,y:588,dx:12,dy:8,anchor:"start",region:"橄榄山东麓",desc:"马大、马利亚与拉撒路的村庄；拉撒路在此复活，耶稣升天前亦在此附近。"},
+    "jericho":{name:"耶利哥",lat:31.8690,lng:35.4440,x:356,y:498,dx:12,dy:5,anchor:"start",region:"约旦河谷西岸",desc:"进入犹大山地前的绿洲古城，瞎子巴底买在此得医治。"},
+    "emmaus":{name:"以马忤斯",lat:31.8080,lng:35.1600,x:246,y:562,dx:-12,dy:4,anchor:"end",region:"耶路撒冷以西",desc:"复活当日两位门徒同行之地，掰饼时认出复活的耶稣。"},
+    "golgotha":{name:"各各他",lat:31.7790,lng:35.2290,x:296,y:540,dx:-12,dy:-12,anchor:"end",region:"耶路撒冷城外西北",desc:"“髑髅地”，耶稣被钉十字架之处。"},
+    "jerusalem":{name:"耶路撒冷",lat:31.7683,lng:35.2137,x:316,y:560,dx:-14,dy:22,anchor:"end",region:"犹大山地",desc:"圣殿所在之城，逾越节事件、受难与复活显现的中心。"},
+    "olivet":{name:"橄榄山",lat:31.7780,lng:35.2450,x:340,y:546,dx:14,dy:-12,anchor:"start",region:"耶路撒冷东侧",desc:"客西马尼园所在山坡，也是凯旋入城与大使命的起点。"}
+  };
+
+  /* ─────────────── 事件数据 ─────────────── */
+  var EVENTS = [
+    // 阶段 0
+    {stage:0,date:"约前 6–4 年",title:"天使报喜与伯利恒降生",place:"bethlehem",tags:["birth"],ref:"路加福音 1:26–2:7",
+     desc:"据路加福音记载，天使向马利亚报喜；因人口普查，约瑟与马利亚从拿撒勒回到伯利恒，耶稣生于马槽。马太福音则记述东方博士循星而来。",
+     quote:"“今天在大卫的城里，为你们生了救主，就是主基督。”",people:"马利亚、约瑟"},
+    {stage:0,date:"约前 4 年",title:"博士来朝与逃往埃及",place:"egypt",tags:["journey"],ref:"马太福音 2:1–23",
+     desc:"博士献上黄金、乳香与没药后，约瑟在梦中得警告，连夜带圣家逃往埃及，躲避希律的追杀；待希律去世，才返回加利利。",
+     quote:"“你要带著孩子和他母亲往埃及去，住在这里，等我再通知你。”",people:"马利亚、约瑟"},
+    {stage:0,date:"约前 4 年 – 26 年",title:"拿撒勒的静默岁月",place:"nazareth",tags:["formation"],ref:"路加福音 2:39–52",
+     desc:"圣家定居加利利的拿撒勒。耶稣在会堂与家庭中成长，“智慧和身量，并神和人喜爱他的心，都一齐增长”。",
+     quote:"“我必须在我父家里吗？”",people:"马利亚、约瑟"},
+    {stage:0,date:"约 26–28 年",title:"约旦河受洗",place:"jordan",tags:["formation"],ref:"马太福音 3:13–17",
+     desc:"施洗约翰在约旦河外伯大尼宣讲悔改。耶稣从加利利前来受洗，天上声音宣告他为爱子，圣灵如鸽子降下。施洗约翰随即指认他是神的羔羊。",
+     quote:"“这是我的爱子，我所喜悦的。”",people:"施洗约翰（先驱）"},
+    {stage:0,date:"受洗后 40 日",title:"旷野试探",place:"wilderness",tags:["formation"],ref:"马太福音 4:1–11",
+     desc:"耶稣被圣灵引到犹大旷野，禁食四十昼夜，面对关于食物、权柄与神性的试探，以律法作答，随后回到加利利。",
+     quote:"“人活着不是单靠食物，乃是靠神口里所出的一切话。”",people:"独自一人"},
+    // 阶段 1
+    {stage:1,date:"约 27 年",title:"迦拿婚宴：第一个神迹",place:"cana",tags:["miracle"],ref:"约翰福音 2:1–11",
+     desc:"加利利迦拿的婚宴酒用尽了，耶稣吩咐仆人将六口石缸注满水，匀给管筵席的人，竟成了上好的酒。门徒因此信他。",
+     quote:"“他所行的这件神迹，是显出他的荣耀来，门徒就信他了。”",people:"马利亚、门徒"},
+    {stage:1,date:"约 27–28 年",title:"加利利海边呼召四渔夫",place:"capernaum",tags:["disciple"],ref:"马太福音 4:18–22；马可福音 1:16–20",
+     desc:"耶稣沿加利利海行走，呼召西门（彼得）与安得烈、雅各与约翰放下渔网跟从他，应许使他们“得人如得鱼”。这四人成为最初的核心门徒。",
+     quote:"“来跟从我，我要叫你们得人如得鱼一样。”",people:"彼得、安得烈、雅各、约翰"},
+    {stage:1,date:"约 28 年",title:"迦百农会堂的教训与医治",place:"capernaum",tags:["miracle","teaching"],ref:"马可福音 1:21–34",
+     desc:"耶稣在迦百农会堂教训人，权柄令众人希奇；他赶出污灵、医治瘫子与许多病患，名声由此传遍加利利。",
+     quote:"“这话是从何而来？他竟有这样的权柄！”",people:"会堂众人"},
+    {stage:1,date:"约 28 年",title:"税关前的马太",place:"capernaum",tags:["disciple"],ref:"马太福音 9:9–13",
+     desc:"耶稣经过税关，呼召收税人利未（马太）跟从他。马太随即撇下这一切，并在家中设宴款待耶稣与门徒。",
+     quote:"“我来本不是召自义的人，乃是召罪人。”",people:"马太（利未）"},
+    {stage:1,date:"约 28 年",title:"设立十二门徒",place:"galilee-hill",tags:["disciple"],ref:"马可福音 3:13–19；路加福音 6:12–16",
+     desc:"耶稣上山祷告一夜，随后拣选十二人，称他们为使徒，要他们常与自己同在，并得权柄宣讲福音、赶鬼治病。",
+     quote:"“于是设立十二门徒，要他们和自己同在。”",people:"十二使徒"},
+    // 阶段 2
+    {stage:2,date:"约 28 年",title:"登山宝训",place:"galilee-hill",tags:["teaching"],ref:"马太福音 5–7 章",
+     desc:"门徒与众人聚集山坡，耶稣以八福起头，讲论律法、祷告、禁食、财宝与判断，以“建屋在磐石上”的比喻作结。",
+     quote:"“你们是世上的光。城造在山上，是不能隐藏的。”",people:"十二门徒与众人"},
+    {stage:2,date:"约 28 年",title:"平静加利利海的风浪",place:"galilee-sea",tags:["miracle","disciple"],ref:"马可福音 4:35–41",
+     desc:"傍晚渡湖时忽然狂风大作，门徒在船中惊惶，耶稣醒来斥责风浪，海面立刻平静。门徒彼此问：“这到底是谁？”",
+     quote:"“风静浪息……连风和海也听从他了！”",people:"十二门徒"},
+    {stage:2,date:"约 28–29 年",title:"五饼二鱼",place:"bethesda",tags:["miracle","disciple"],ref:"约翰福音 6:1–14",
+     desc:"逾越节近了，五千人在伯赛大附近的旷野聚集。耶稣接过孩童的五个饼两条鱼，祝谢分给众人，收拾零碎尚装满十二篮。",
+     quote:"“你们应当收拢剩下的零碎，免得有糟蹋的。”",people:"十二门徒、众人"},
+    {stage:2,date:"约 29 年",title:"该撒利亚腓立比：彼得认信",place:"caesarea",tags:["disciple","teaching"],ref:"马太福音 16:13–20",
+     desc:"在北境该撒利亚腓立比，耶稣问门徒对他的看法。彼得答“你是基督，是永生神的儿子”；耶稣称他为磐石，并首次预言受难。",
+     quote:"“你是基督，是永生神的儿子。”",people:"十二门徒，尤其彼得"},
+    {stage:2,date:"约 29 年",title:"黑门山：登山变像",place:"hermon",tags:["disciple"],ref:"马太福音 17:1–8；彼得后书 1:16–18",
+     desc:"耶稣带彼得、雅各、约翰上高山，在他们面前变像，摩西与以利亚显现，云中发声。下山途中耶稣再嘱咐三人暂不宣扬。",
+     quote:"“这是我的爱子，我所喜悦的，你们要听他！”",people:"彼得、雅各、约翰"},
+    // 阶段 3
+    {stage:3,date:"约 29 年",title:"撒马利亚井边的活水",place:"shechem",tags:["teaching"],ref:"约翰福音 4:1–42",
+     desc:"南行途中经过撒马利亚叙加，耶稣在雅各井旁向打水的妇人要水喝，谈“活水”与真实敬拜；妇人回城作见证，许多人信他。",
+     quote:"“凡喝这水的，还要再渴；人若喝我所赐的水，就永远不渴。”",people:"撒马利亚妇人、门徒"},
+    {stage:3,date:"约 29–30 年",title:"伯大尼：拉撒路复活",place:"bethany",tags:["miracle"],ref:"约翰福音 11:1–44",
+     desc:"耶稣为拉撒路之死哀哭，来到伯大尼墓前，吩咐人挪开石头，呼叫拉撒路出来。这一神迹使许多犹太人信他，也加速了宗教领袖的决意。",
+     quote:"“拉撒路出来！”",people:"马大、马利亚、拉撒路、门徒"},
+    {stage:3,date:"约 30 年",title:"耶利哥：瞎子巴底买得医治",place:"jericho",tags:["miracle"],ref:"马可福音 10:46–52",
+     desc:"耶稣离开耶利哥上耶路撒冷时，路边瞎子巴底买反复呼求“大卫的子孙”，耶稣站住吩咐人叫他过来，并治好他，他便一路跟从。",
+     quote:"“拉比，我愿能看见！”",people:"巴底买、同行门徒与群众"},
+    {stage:3,date:"约 30 年 · 逾越节前",title:"橄榄山出发，凯旋入圣城",place:"olivet",tags:["journey","disciple"],ref:"马太福音 21:1–11",
+     desc:"耶稣差两名门徒去伯大尼村牵来驴驹，骑驴从橄榄山下行入耶路撒冷，群众铺衣挥枝欢呼；法利赛人则要求他斥责众人。",
+     quote:"“奉主名来的，是应当称颂的！”",people:"两名门徒、耶路撒冷群众"},
+    {stage:3,date:"约 30 年",title:"洁净圣殿",place:"jerusalem",tags:["teaching"],ref:"马太福音 21:12–17；约翰福音 2:13–22",
+     desc:"耶稣进入圣殿，赶出兑换银钱与卖鸽者，推翻桌子，引用以赛亚书说“我的殿必称为祷告的殿”，并 healed 瞎子瘸子。",
+     quote:"“我的殿必称为万国祷告的殿，你们倒使它成为贼窝了。”",people:"圣殿众人、门徒"},
+    // 阶段 4
+    {stage:4,date:"约 30 年 · 除酵节",title:"最后晚餐与犹大出卖",place:"jerusalem",tags:["disciple","passion"],ref:"马太福音 26:17–30；约翰福音 13–14",
+     desc:"在耶路撒冷的一间楼上，耶稣与十二门徒守逾越节，擘饼说“这是我的身体”，举杯立约；并为门徒洗脚，指出有人要出卖他。",
+     quote:"“你们应当彼此相爱，如同我爱了你们。”",people:"十二门徒（含犹大）"},
+    {stage:4,date:"同夜",title:"客西马尼园的祷告",place:"olivet",tags:["passion","disciple"],ref:"马太福音 26:36–46",
+     desc:"晚餐后耶稣带彼得、雅各、约翰到橄榄山客西马尼园，三次俯伏祷告，准确把握父的旨意；三度回来，见门徒沉睡。",
+     quote:"“父啊，若是你愿意，就把这杯撤去；然而不要成就我的意思，只要成就你的意思。”",people:"彼得、雅各、约翰"},
+    {stage:4,date:"同夜至清晨",title:"被捕与彼得三次不认主",place:"jerusalem",tags:["passion","disciple"],ref:"马太福音 26:47–75；路加福音 22:54–62",
+     desc:"犹大带兵在园中捉拿耶稣，门徒四散；彼得远远跟至该亚法府邸，在鸡叫以前三次否认认识耶稣，转出去痛哭。",
+     quote:"“主转过身来看彼得，彼得便想起主对他所说的话，就出去痛哭。”",people:"犹大、彼得、众门徒"},
+    {stage:4,date:"约 30 年 · 逾越节",title:"各各他：十字架",place:"golgotha",tags:["passion"],ref:"约翰福音 19:17–30；马太福音 27:45–56",
+     desc:"耶稣背十字架到城外髑髅地，被钉于十字架，午后黑暗笼罩，约申初嘱托约翰照料马利亚，随后交出灵魂。",
+     quote:"“成了！”",people:"约翰、马利亚、众门徒"},
+    {stage:4,date:"同日傍晚",title:"安葬于新墓",place:"jerusalem",tags:["passion"],ref:"约翰福音 19:38–42",
+     desc:"亚利马太的约瑟与尼哥底母取下耶稣的身体，用没药和沉香裹好，安放在园中一座新凿的坟墓里，石头封住墓门。",
+     quote:"“那坟墓从来没有葬过人。”",people:"亚利马太的约瑟、尼哥底母"},
+    // 阶段 5
+    {stage:5,date:"第三日清晨",title:"空墓与复活显现",place:"jerusalem",tags:["passion","miracle"],ref:"路加福音 24:1–12；约翰福音 20:1–18",
+     desc:"安息日将尽，马利亚等人携带香料到墓前，见石头已挪开、墓中空无；天使报告复活，耶稣随即在园中向马利亚显现。",
+     quote:"“他不住在这里，已经照他预先告诉你们的话复活了。”",people:"抹大拉的马利亚、彼得、约翰"},
+    {stage:5,date:"复活当日",title:"以马忤斯之路",place:"emmaus",tags:["disciple"],ref:"路加福音 24:13–35",
+     desc:"两位门徒从耶路撒冷往以马忤斯去，复活的耶稣与他们同行、讲解经文；在桌上掰饼时他们才认出他，随即折返圣城报信。",
+     quote:"“路上和你说话，又给你开明圣经的时候，我们的心岂不是火热的吗？”",people:"革流巴与同伴"},
+    {stage:5,date:"复活后数日",title:"加利利湖边的恢复与托付",place:"capernaum",tags:["disciple"],ref:"约翰福音 21:1–19",
+     desc:"彼得与门徒回到提比哩亚湖边打鱼，耶稣在岸上显现，共进早餐；三问彼得“你爱我”，三次托付他牧养群羊，并预言其日后遭遇。",
+     quote:"“你牧养我的羊。”",people:"彼得、约翰等七门徒"},
+    {stage:5,date:"复活后四十日内",title:"大使命与升天",place:"olivet",tags:["disciple","teaching"],ref:"马太福音 28:16–20；路加福音 24:50–53；使徒行传 1:6–12",
+     desc:"十一门徒在加利利领受大使命，后回耶路撒冷；耶稣带他们到橄榄山，举手祝福时被云接去，门徒翘首仰望，随后回城等候圣灵。",
+     quote:"“你们要去，使万国作我的门徒……我就常与你们同在，直到世界的末了。”",people:"十一使徒"}
+  ];
+
+  /* ─────────────── 门徒名录 ─────────────── */
+  var APOSTLES = [
+    ["彼得","渔夫 · 核心"],["安得烈","渔夫 · 彼得分"],["雅各","西庇太之子"],["约翰","西庇太之子 · 爱徒"],
+    ["腓力","伯赛大人"],["巴多罗买","又称拿但业"],["多马","又称低土马"],["马太","原税吏"],
+    ["雅各","亚勒腓之子"],["达太","又称犹大"],["西门","奋锐党人"],["犹大","加略人 · 出卖者"],
+    ["马提亚","后来补选"]
+  ];
+
+  var TAG_LABEL = {
+    birth:"降生",journey:"行旅",formation:"预备",miracle:"神迹",teaching:"教训",
+    disciple:"门徒",passion:"受难与复活"
+  };
+
+  /* ─────────────── 工具函数 ─────────────── */
+  function el(tag, cls, txt){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(txt !== undefined) n.textContent = txt;
+    return n;
+  }
+  function svgEl(tag, attrs){
+    var n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for(var k in attrs){ if(Object.prototype.hasOwnProperty.call(attrs,k)) n.setAttribute(k, String(attrs[k])); }
+    return n;
+  }
+  var state = {
+    current:0, filter:"all", mode:"all", stage:0,
+    tour:false, tourTimer:null, autoMusic:true
+  };
+  function visibleEvents(){
+    return EVENTS.filter(function(e){
+      if(state.filter === "all") return true;
+      if(state.filter === "passion") return e.tags.indexOf("passion") >= 0;
+      return e.tags.indexOf(state.filter) >= 0;
+    });
+  }
+  function isVisible(e){
+    if(state.filter === "all") return true;
+    if(state.filter === "passion") return e.tags.indexOf("passion") >= 0;
+    return e.tags.indexOf(state.filter) >= 0;
+  }
+  function hasDisciple(e){ return e.tags.indexOf("disciple") >= 0; }
+
+  /* ─────────────── 构建导航与地图 ─────────────── */
+  var stageNav = document.getElementById("stageNav");
+  STAGES.forEach(function(s, i){
+    var b = el("button","stage-tab" + (i===0?" active":""));
+    b.appendChild(el("span","num",s.num));
+    b.appendChild(el("span","name",s.name));
+    b.appendChild(el("span","era",s.era));
+    b.addEventListener("click", function(){ goToStage(i); });
+    stageNav.appendChild(b);
+  });
+
+  var locLayer = document.getElementById("locationsLayer");
+  var locNodes = {};
+  Object.keys(PLACES).forEach(function(key){
+    var p = PLACES[key];
+    var g = svgEl("g",{class:"loc","data-place":key});
+    var hasDisc = EVENTS.some(function(e){ return e.place===key && hasDisciple(e); });
+    if(hasDisc) g.classList.add("disciple");
+    g.appendChild(svgEl("circle",{class:"halo",cx:p.x,cy:p.y,r:14}));
+    g.appendChild(svgEl("circle",{class:"ring",cx:p.x,cy:p.y,r:7.5}));
+    g.appendChild(svgEl("circle",{class:"core",cx:p.x,cy:p.y,r:3.6}));
+    var t = svgEl("text",{class:"lbl",x:p.x + p.dx,y:p.y + p.dy,"text-anchor":p.anchor});
+    t.textContent = p.name;
+    g.appendChild(t);
+    g.addEventListener("click", function(){ selectByPlace(key); });
+    locLayer.appendChild(g);
+    locNodes[key] = g;
+  });
+
+  /* ─────────────── 构建时间轴 ─────────────── */
+  var timelineRoot = document.getElementById("timelineRoot");
+  var eventNodes = [];
+  var groupNodes = [];
+  STAGES.forEach(function(s, si){
+    var group = el("div","stage-group");
+    group.id = "stage-group-" + si;
+    var head = el("div","stage-group-head");
+    head.appendChild(el("span","stage-idx",s.num));
+    var hwrap = el("div");
+    hwrap.appendChild(el("h3",null,s.name));
+    hwrap.appendChild(el("p","stage-summary",s.summary));
+    head.appendChild(hwrap);
+    head.appendChild(el("span","stage-era",s.era));
+    group.appendChild(head);
+    var list = el("div","event-list");
+    EVENTS.forEach(function(e, ei){
+      if(e.stage !== si) return;
+      var card = el("article","event");
+      card.id = "event-" + ei;
+      var top = el("div","event-top");
+      top.appendChild(el("span","event-year",e.date));
+      top.appendChild(el("h4","event-title",e.title));
+      top.appendChild(el("span","event-place",PLACES[e.place].name));
+      (e.tags.slice(0,2)).forEach(function(tg){
+        var cls = "tag" + (tg==="disciple" || tg==="passion" ? " " + tg : "");
+        top.appendChild(el("span",cls,TAG_LABEL[tg] || tg));
+      });
+      card.appendChild(top);
+      var body = el("div","event-body");
+      body.appendChild(el("p","event-desc",e.desc));
+      body.appendChild(el("p","event-quote",e.quote));
+      var meta = el("div","event-meta");
+      var m1 = el("span"); m1.appendChild(document.createTextNode("经文：")); m1.appendChild(el("b",null,e.ref)); meta.appendChild(m1);
+      var m2 = el("span"); m2.appendChild(document.createTextNode("同行者：")); m2.appendChild(el("b",null,e.people)); meta.appendChild(m2);
+      body.appendChild(meta);
+      card.appendChild(body);
+      card.addEventListener("click", function(){ selectEvent(ei,true); });
+      list.appendChild(card);
+      eventNodes[ei] = card;
+    });
+    group.appendChild(list);
+    timelineRoot.appendChild(group);
+    groupNodes[si] = group;
+  });
+
+  /* ─────────────── 构建门徒专栏 ─────────────── */
+  var apostleGrid = document.getElementById("apostleGrid");
+  APOSTLES.forEach(function(a, i){
+    var d = el("div","apostle");
+    d.appendChild(el("span","n",String(i+1).padStart(2,"0")));
+    d.appendChild(el("span",null,a[0]));
+    d.appendChild(el("span","r",a[1]));
+    apostleGrid.appendChild(d);
+  });
+  var deBox = document.getElementById("discipleEvents");
+  EVENTS.forEach(function(e, i){
+    if(!hasDisciple(e)) return;
+    var b = el("button","de-item");
+    b.appendChild(el("span","de-tag",e.date));
+    b.appendChild(el("span",null,e.title));
+    b.appendChild(el("span","de-place",PLACES[e.place].name));
+    b.addEventListener("click", function(){ selectEvent(i,true); });
+    deBox.appendChild(b);
+  });
+
+  /* ─────────────── 地图轨迹与联动 ─────────────── */
+  var journeyPath = document.getElementById("journeyPath");
+  var journeyBase = document.getElementById("journeyBase");
+  function curveThrough(points){
+    if(points.length < 2) return "";
+    var d = "M" + points[0].x + " " + points[0].y;
+    for(var i=1;i<points.length;i++){
+      var a = points[i-1], b = points[i];
+      var mx = (a.x + b.x)/2, my = (a.y + b.y)/2;
+      var bend = (i % 2 === 0) ? 9 : -9;
+      var nx = -(b.y - a.y), ny = (b.x - a.x);
+      var len = Math.sqrt(nx*nx + ny*ny) || 1;
+      var cx = mx + nx/len * bend, cy = my + ny/len * bend;
+      d += " Q" + cx.toFixed(1) + " " + cy.toFixed(1) + " " + b.x + " " + b.y;
+    }
+    return d;
+  }
+  function routePlaces(){
+    var pts = [];
+    if(state.mode === "disciple"){
+      EVENTS.forEach(function(e,i){ if(hasDisciple(e) && i<=state.current) pts.push(PLACES[e.place]); });
+    } else if(state.mode === "stage"){
+      EVENTS.forEach(function(e,i){ if(e.stage === state.stage && i<=state.current && isVisible(e)) pts.push(PLACES[e.place]); });
+    } else {
+      EVENTS.forEach(function(e,i){ if(i<=state.current && isVisible(e)) pts.push(PLACES[e.place]); });
+    }
+    return pts;
+  }
+  function updateMap(){
+    var pts = routePlaces();
+    var d = curveThrough(pts);
+    journeyPath.setAttribute("d", d);
+    journeyBase.setAttribute("d", d);
+    try{
+      var len = journeyPath.getTotalLength();
+      journeyPath.style.transition = "none";
+      journeyPath.style.strokeDasharray = len + " " + len;
+      journeyPath.style.strokeDashoffset = len;
+      journeyPath.getBoundingClientRect();
+      journeyPath.style.transition = "stroke-dashoffset .95s cubic-bezier(.22,1,.36,1)";
+      journeyPath.style.strokeDashoffset = "0";
+    }catch(err){ /* SVG 未就绪时跳过动画 */ }
+
+    var activePlace = EVENTS[state.current].place;
+    var related = {};
+    EVENTS.forEach(function(e,i){ if(isVisible(e)) related[e.place] = true; });
+    Object.keys(locNodes).forEach(function(k){
+      var g = locNodes[k];
+      g.classList.remove("active","dim");
+      if(k === activePlace) g.classList.add("active");
+      else if(!related[k]) g.classList.add("dim");
+      else if(state.mode === "disciple" && !EVENTS.some(function(e){return e.place===k && hasDisciple(e);})) g.classList.add("dim");
+    });
+    var p = PLACES[activePlace];
+    document.getElementById("miName").textContent = p.name;
+    document.getElementById("miDesc").textContent = p.region + " · " + p.desc;
+    TMapBridge.sync(pts, activePlace, related);
+  }
+  function selectByPlace(key){
+    var indices = [];
+    EVENTS.forEach(function(e,i){ if(e.place === key && isVisible(e)) indices.push(i); });
+    if(!indices.length) return;
+    var pick = indices[0];
+    for(var j=0;j<indices.length;j++){ if(indices[j] <= state.current) pick = indices[j]; }
+    selectEvent(pick,true);
+  }
+
+  /* ─────────────── 核心选择逻辑 ─────────────── */
+  function selectEvent(index, scroll){
+    if(index < 0 || index >= EVENTS.length) return;
+    state.current = index;
+    state.stage = EVENTS[index].stage;
+    eventNodes.forEach(function(n,i){
+      if(n) n.classList.toggle("active", i === index);
+    });
+    Array.prototype.forEach.call(stageNav.children, function(n,i){
+      n.classList.toggle("active", i === state.stage);
+    });
+    groupNodes.forEach(function(g,i){ g.classList.remove("hidden"); });
+    document.getElementById("progressText").textContent =
+      String(index+1).padStart(2,"0") + " / " + EVENTS.length;
+    document.getElementById("progressFill").style.width = ((index+1)/EVENTS.length*100) + "%";
+    updateMap();
+    if(state.autoMusic) Music.setTrack(state.stage);
+    if(scroll && eventNodes[index]){
+      var top = eventNodes[index].getBoundingClientRect().top + window.scrollY - 150;
+      window.scrollTo({top:Math.max(0,top),behavior:"smooth"});
+    }
+  }
+  function goToStage(si){
+    state.stage = si;
+    var idx = -1;
+    for(var i=0;i<EVENTS.length;i++){ if(EVENTS[i].stage === si){ idx = i; break; } }
+    if(idx >= 0) selectEvent(idx,true);
+  }
+  function applyFilter(f){
+    state.filter = f;
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(b){
+      b.classList.toggle("active", b.getAttribute("data-filter") === f);
+    });
+    var visible = 0;
+    EVENTS.forEach(function(e,i){
+      var ok = isVisible(e);
+      if(eventNodes[i]) eventNodes[i].classList.toggle("hidden", !ok);
+      if(ok) visible++;
+    });
+    STAGES.forEach(function(s,si){
+      var any = EVENTS.some(function(e){ return e.stage===si && isVisible(e); });
+      groupNodes[si].classList.toggle("hidden", !any);
+    });
+    document.getElementById("emptyState").classList.toggle("show", visible === 0);
+    if(!isVisible(EVENTS[state.current])){
+      var first = EVENTS.findIndex(isVisible);
+      if(first >= 0) selectEvent(first,false);
+    } else {
+      updateMap();
+    }
+  }
+
+  /* ─────────────── 腾讯地图：以色列真实底图 ─────────────── */
+  var TMapBridge = (function(){
+    // 将下方占位符替换为你自行申请的腾讯位置服务 Key 即可启用真实地图
+    // 申请入口：https://lbs.qq.com/dev/console/key/manage （创建应用 → 添加 Key → 勾选 JavaScript API GL）
+    var TMAP_KEY = "Please apply for your own key at the 腾讯位置服务开放平台 and replace this placeholder";
+    var map = null, markers = null, labels = null, polyline = null, ready = false;
+    var MAJOR = ["bethlehem","egypt","nazareth","jordan","cana","capernaum","galilee-sea","bethesda","caesarea","hermon","shechem","jericho","emmaus","jerusalem"];
+    function icon(color, r){
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">' +
+        '<circle cx="14" cy="14" r="11" fill="rgba(201,160,99,.18)"/>' +
+        '<circle cx="14" cy="14" r="7" fill="none" stroke="' + color + '" stroke-width="1.2"/>' +
+        '<circle cx="14" cy="14" r="' + r + '" fill="' + color + '"/></svg>';
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+    function setup(){
+      if(!window.TMap) return;
+      try{
+        map = new TMap.Map("tmap", {
+          center: new TMap.LatLng(31.95, 35.35),
+          zoom: 8.3,
+          pitch: 0,
+          rotation: 0,
+          viewMode: "2D"
+        });
+        markers = new TMap.MultiMarker({
+          map: map,
+          styles: {
+            normal: new TMap.MarkerStyle({width:24,height:24,anchor:{x:12,y:12},src:icon("#c9a063",3.6)}),
+            disciple: new TMap.MarkerStyle({width:24,height:24,anchor:{x:12,y:12},src:icon("#8fa99e",3.6)}),
+            active: new TMap.MarkerStyle({width:30,height:30,anchor:{x:15,y:15},src:icon("#f7e7c1",5)})
+          },
+          geometries: []
+        });
+        labels = new TMap.MultiLabel({
+          map: map,
+          styles: {
+            label: new TMap.LabelStyle({color:"#f0eadc",size:12,offset:{x:0,y:16},angle:0,alignment:"center",verticalAlignment:"top"}),
+            activeLabel: new TMap.LabelStyle({color:"#f7e7c1",size:13,offset:{x:0,y:18},angle:0,alignment:"center",verticalAlignment:"top"})
+          },
+          geometries: []
+        });
+        polyline = new TMap.MultiPolyline({
+          map: map,
+          styles: {
+            route: new TMap.PolylineStyle({color:"rgba(201,160,99,0.92)",width:4,borderWidth:1,borderColor:"rgba(14,17,23,0.65)",lineCap:"round"})
+          },
+          geometries: []
+        });
+        markers.on("click", function(evt){
+          if(evt && evt.geometry && evt.geometry.id) selectByPlace(evt.geometry.id);
+        });
+        ready = true;
+        document.getElementById("tmap").classList.add("ready");
+        document.getElementById("mapNotice").classList.add("hidden");
+        document.getElementById("fitViewBtn").style.display = "inline-block";
+        sync(routePlaces(), EVENTS[state.current].place, {});
+      }catch(err){ ready = false; }
+    }
+    function init(){
+      if(TMAP_KEY.indexOf("Please apply") !== -1) return;
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://map.qq.com/api/gljs?v=1.exp&key=" + encodeURIComponent(TMAP_KEY);
+      s.onload = setup;
+      document.head.appendChild(s);
+    }
+    function sync(pts, activePlace, related){
+      if(!ready || !map) return;
+      var mg = [], lg = [];
+      Object.keys(PLACES).forEach(function(k){
+        var p = PLACES[k], isActive = (k === activePlace);
+        var disc = EVENTS.some(function(e){ return e.place === k && hasDisciple(e); });
+        var shown = related[k] || isActive;
+        if(!shown && state.mode === "disciple" && !disc) return;
+        mg.push({
+          id:k, styleId:isActive ? "active" : (disc ? "disciple" : "normal"),
+          position:new TMap.LatLng(p.lat, p.lng)
+        });
+        if(isActive || MAJOR.indexOf(k) >= 0){
+          lg.push({
+            id:k, styleId:isActive ? "activeLabel" : "label",
+            position:new TMap.LatLng(p.lat, p.lng), content:p.name
+          });
+        }
+      });
+      markers.setGeometries(mg);
+      labels.setGeometries(lg);
+      var paths = pts.map(function(p){ return new TMap.LatLng(p.lat, p.lng); });
+      polyline.setGeometries(paths.length > 1 ? [{id:"journey",styleId:"route",paths:paths}] : []);
+      var ap = PLACES[activePlace];
+      try{ map.easeTo({center:new TMap.LatLng(ap.lat, ap.lng), zoom:9.2}, {duration:650}); }
+      catch(err){ map.panTo(new TMap.LatLng(ap.lat, ap.lng)); }
+    }
+    function fit(){
+      if(!ready || !map) return;
+      try{ map.easeTo({center:new TMap.LatLng(31.95,35.35), zoom:8.3}, {duration:650}); }
+      catch(err){ map.panTo(new TMap.LatLng(31.95,35.35)); }
+    }
+    return {init:init, sync:sync, fit:fit};
+  })();
+
+  /* ─────────────── 音乐引擎：Web Audio 实时合成 ─────────────── */
+  var Music = (function(){
+    var ctx = null, master = null, delay = null, feedback = null, wet = null;
+    var timer = null, playing = false, track = 0, volume = .72, step = 0, userMuted = false;
+    var TRACKS = [
+      {name:"晨星 · 预备", chords:[
+        [48,55,60,64,67,71],[45,52,57,60,64,67],[41,48,53,57,60,64],[43,50,55,60,62,67]
+      ], tempo:3200, bright:1.0},
+      {name:"加利利风 · 呼召", chords:[
+        [41,48,53,57,60,64],[40,47,52,55,59,64],[38,45,50,53,57,60],[46,53,58,62,65,69]
+      ], tempo:2800, bright:1.05},
+      {name:"旷野路 · 南行", chords:[
+        [50,57,62,65,69],[46,53,58,62,65,69],[48,55,60,63,67,70],[45,52,57,60,64,67]
+      ], tempo:3000, bright:.85},
+      {name:"受难夜 · 各各他", chords:[
+        [38,45,50,53,57,62],[34,41,46,50,53,57],[43,50,55,58,62,65],[45,52,57,61,64,69]
+      ], tempo:4000, bright:.62},
+      {name:"复活颂 · 升天", chords:[
+        [43,50,55,59,62,67],[40,47,52,55,59,62],[48,55,60,64,67,71],[50,57,62,66,69,74]
+      ], tempo:2600, bright:1.15}
+    ];
+    function midi(n){ return 440 * Math.pow(2,(n-69)/12); }
+    function init(){
+      if(ctx) return;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = volume * .45;
+      master.connect(ctx.destination);
+      delay = ctx.createDelay(1.2);
+      delay.delayTime.value = .42;
+      feedback = ctx.createGain();
+      feedback.gain.value = .28;
+      wet = ctx.createGain();
+      wet.gain.value = .28;
+      delay.connect(feedback); feedback.connect(delay);
+      delay.connect(wet); wet.connect(master);
+    }
+    function tone(freq, when, dur, gainVal, type, toWet){
+      var osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, when);
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.linearRampToValueAtTime(gainVal, when + Math.min(.7, dur*.25));
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      osc.connect(g);
+      g.connect(master);
+      if(toWet) g.connect(delay);
+      osc.start(when);
+      osc.stop(when + dur + .05);
+    }
+    function playChord(){
+      if(!ctx || !playing) return;
+      var t = TRACKS[track], notes = t.chords[step % t.chords.length];
+      var now = ctx.currentTime + .05;
+      var dur = t.tempo/1000 * 1.15;
+      notes.forEach(function(n, idx){
+        var v = (idx===0 ? .18 : .09) * t.bright;
+        tone(midi(n), now, dur, v, idx<2 ? "triangle" : "sine", idx>1);
+      });
+      tone(midi(notes[0]-12), now, dur*1.1, .13, "sine", false);
+      // 高音琶音与柔和钟声，营造竖琴与圣咏般的流动感
+      var arp = notes[2 + (step % 3)];
+      tone(midi(arp + 12), now + t.tempo/1000*.35, 1.2, .055 * t.bright, "sine", true);
+      tone(midi(notes[4] + 12), now + t.tempo/1000*.68, 1.4, .036 * t.bright, "triangle", true);
+      step++;
+    }
+    function start(){
+      init();
+      if(!ctx) return;
+      if(ctx.state === "suspended") ctx.resume();
+      playing = true;
+      userMuted = false;
+      playChord();
+      timer = setInterval(playChord, TRACKS[track].tempo);
+      render();
+    }
+    function stop(){
+      playing = false;
+      userMuted = true;
+      if(timer){ clearInterval(timer); timer = null; }
+      render();
+    }
+    function setTrack(i){
+      if(i === track) return;
+      track = i; step = 0;
+      if(playing){ clearInterval(timer); playChord(); timer = setInterval(playChord, TRACKS[track].tempo); }
+      render();
+    }
+    function setVolume(v){
+      volume = v;
+      if(master) master.gain.setTargetAtTime(volume*.45, ctx.currentTime, .05);
+    }
+    function render(){
+      document.getElementById("trackName").textContent = TRACKS[track].name;
+      document.getElementById("trackHint").textContent = playing ? "正在播放 · 5 首随阶段自动换曲" : "点击任意处自动开启 · 5 首配乐";
+      document.getElementById("playIcon").textContent = playing ? "❚❚" : "♪";
+      document.getElementById("playLabel").textContent = playing ? "暂停配乐" : "播放配乐";
+      document.getElementById("playBtn").classList.toggle("playing", playing);
+      document.getElementById("wave").classList.toggle("on", playing);
+      document.getElementById("heroMusicBtn").textContent = playing ? "❚❚ 暂停配乐" : "♪ 播放配乐（5 首）";
+      Array.prototype.forEach.call(document.getElementById("trackDots").children, function(d,i){
+        d.classList.toggle("active", i === track);
+        d.title = TRACKS[i].name;
+      });
+    }
+    function toggle(){ if(playing) stop(); else start(); }
+    function autoStart(){ if(!playing && !userMuted) start(); }
+    return {start:start,stop:stop,toggle:toggle,autoStart:autoStart,setTrack:setTrack,setVolume:setVolume,render:render};
+  })();
+
+  /* ─────────────── 控件绑定 ─────────────── */
+  var dots = document.getElementById("trackDots");
+  for(var ti=0; ti<5; ti++){
+    (function(i){
+      var d = el("button","dot" + (i===0?" active":""));
+      d.setAttribute("aria-label","配乐 " + (i+1));
+      d.addEventListener("click", function(){ state.autoMusic = false; document.getElementById("autoMusicBtn").classList.remove("active"); Music.setTrack(i); });
+      dots.appendChild(d);
+    })(ti);
+  }
+  document.getElementById("playBtn").addEventListener("click", Music.toggle);
+  document.getElementById("heroMusicBtn").addEventListener("click", Music.toggle);
+  document.getElementById("vol").addEventListener("input", function(e){ Music.setVolume(Number(e.target.value)/100); });
+  document.getElementById("autoMusicBtn").addEventListener("click", function(){
+    state.autoMusic = !state.autoMusic;
+    this.classList.toggle("active", state.autoMusic);
+    if(state.autoMusic) Music.setTrack(EVENTS[state.current].stage);
+  });
+  document.getElementById("startBtn").addEventListener("click", function(){
+    selectEvent(0,true);
+    if(!document.getElementById("playBtn").classList.contains("playing")) Music.start();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(b){
+    b.addEventListener("click", function(){ applyFilter(b.getAttribute("data-filter")); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#mapModes .mini-btn"), function(b){
+    b.addEventListener("click", function(){
+      state.mode = b.getAttribute("data-mode");
+      Array.prototype.forEach.call(document.querySelectorAll("#mapModes .mini-btn"), function(x){ x.classList.remove("active"); });
+      b.classList.add("active");
+      updateMap();
+    });
+  });
+  function toggleTour(){
+    state.tour = !state.tour;
+    var btn = document.getElementById("tourBtn");
+    btn.classList.toggle("active", state.tour);
+    btn.textContent = state.tour ? "❚❚ 暂停巡览" : "▶ 自动巡览";
+    if(state.tour){
+      if(!document.getElementById("playBtn").classList.contains("playing")) Music.start();
+      state.tourTimer = setInterval(function(){
+        var next = state.current + 1;
+        if(next >= EVENTS.length) next = 0;
+        selectEvent(next,true);
+      }, 5200);
+    } else if(state.tourTimer){ clearInterval(state.tourTimer); state.tourTimer = null; }
+  }
+  document.getElementById("tourBtn").addEventListener("click", toggleTour);
+  document.addEventListener("keydown", function(e){
+    if(e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if(e.key === "ArrowRight"){ selectEvent(Math.min(EVENTS.length-1,state.current+1),true); }
+    else if(e.key === "ArrowLeft"){ selectEvent(Math.max(0,state.current-1),true); }
+  });
+
+  document.getElementById("fitViewBtn").addEventListener("click", TMapBridge.fit);
+
+  // 浏览器要求首次用户手势后才能发声：首次点击或按键自动开启配乐
+  function firstGesture(e){
+    document.removeEventListener("pointerdown", firstGesture, true);
+    document.removeEventListener("keydown", firstGesture, true);
+    if(e.target && e.target.closest && e.target.closest("#playBtn,#heroMusicBtn")) return;
+    Music.autoStart();
+  }
+  document.addEventListener("pointerdown", firstGesture, true);
+  document.addEventListener("keydown", firstGesture, true);
+
+  /* ─────────────── 初始化 ─────────────── */
+  Music.render();
+  selectEvent(0,false);
+  TMapBridge.init();
+})();
+</script>
+</body>
+</html>
